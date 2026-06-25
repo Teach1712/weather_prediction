@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather App</title>
+</head>
+<body>
+
+<h2>Weather App</h2>
+
+<form action="/getweather" method="post">
+    <input type="text" name="city" placeholder="Enter city" required>
+    <button type="submit">Get Weather</button>
+</form>
+
+{% if data %}
+    <h3>Location: {{ data.location }}</h3>
+    <h3>Country: {{ data.country_code }}</h3>
+    <h3>Temperature: {{ data.temp }}</h3>
+{% endif %}
+
+{% if error %}
+    <p style="color:red;">{{ error }}</p>
+{% endif %}
+
+</body>
+</html>
